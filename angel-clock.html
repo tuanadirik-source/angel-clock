@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Angel Number Clock</title>
+
+<style>
+body{
+background:#070711;
+color:#ff2ad4;
+font-family:monospace;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+#clock{
+font-size:100px;
+letter-spacing:6px;
+}
+
+#meaning{
+margin-top:20px;
+font-size:24px;
+color:#9b8cff;
+text-align:center;
+max-width:600px;
+}
+
+#next{
+margin-top:15px;
+font-size:18px;
+opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div id="clock">--:--</div>
+<div id="meaning"></div>
+<div id="next"></div>
+
+<script>
+
+const meanings = {
+"00:00":"Infinite reset – new cycle begins",
+"01:01":"Set intentions – creation energy",
+"02:02":"Balance and harmony",
+"03:03":"Creativity and spiritual guidance",
+"04:04":"Protection and strong foundations",
+"05:05":"Major change incoming",
+"06:06":"Return to harmony",
+"07:07":"Spiritual awakening",
+"08:08":"Abundance and power",
+"09:09":"Completion of a cycle",
+"10:10":"Alignment with your path",
+"11:11":"Portal – manifestation moment",
+"12:12":"Growth and expansion",
+"13:13":"Transformation of identity",
+"14:14":"Stability through change",
+"15:15":"Creative movement",
+"16:16":"Inner awakening",
+"17:17":"Success approaching",
+"18:18":"Karmic balance",
+"19:19":"Endings create beginnings",
+"20:20":"Trust divine timing",
+"21:21":"Creative alignment",
+"22:22":"Cosmic order – master builder",
+"23:23":"Synchronicity message"
+};
+
+function isAngelTime(t){
+return meanings[t] !== undefined;
+}
+
+function nextAngel(){
+
+let now=new Date();
+
+for(let i=1;i<1440;i++){
+
+let test=new Date(now.getTime()+i*60000);
+
+let h=("0"+test.getHours()).slice(-2);
+let m=("0"+test.getMinutes()).slice(-2);
+
+let t=h+":"+m;
+
+if(isAngelTime(t)) return t;
+
+}
+
+}
+
+function update(){
+
+let now=new Date();
+
+let h=("0"+now.getHours()).slice(-2);
+let m=("0"+now.getMinutes()).slice(-2);
+
+let time=h+":"+m;
+
+if(isAngelTime(time)){
+
+document.getElementById("clock").innerText=time;
+document.getElementById("meaning").innerText=meanings[time];
+document.getElementById("next").innerText="✨ angel number active";
+
+}else{
+
+document.getElementById("clock").innerText="...";
+document.getElementById("meaning").innerText="";
+document.getElementById("next").innerText="next angel number → "+nextAngel();
+
+}
+
+}
+
+setInterval(update,1000);
+update();
+
+</script>
+
+</body>
+</html>
